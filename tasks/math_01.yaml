@@ -1,0 +1,5 @@
+task_id: "math_001"
+prompt: "What is 144 divided by 12? Use the calculate tool."
+expected_tools: ["calculate"]
+expected_output_contains: ["12"]
+max_iterations: 3

@@ -1,0 +1,5 @@
+task_id: "search_002"
+prompt: "Using the local corpus, what is the capital of France? Use search_local."
+expected_tools: ["search_local"]
+expected_output_contains: ["Paris"]
+max_iterations: 3

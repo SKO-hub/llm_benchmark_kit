@@ -1,0 +1,9 @@
+Project Alpha — Meeting Notes
+
+Attendees: Sarah Chen, Marcus Webb, Priya Nair
+Date: 2026-03-14
+
+Action items:
+- Sarah Chen is the project lead for Project Alpha.
+- Marcus will draft the API spec by Friday.
+- Priya will review the security checklist.

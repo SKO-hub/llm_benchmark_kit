@@ -1,0 +1,6 @@
+# Application Configuration
+host = 127.0.0.1
+port = 8080
+debug = false
+log_level = INFO
+timeout_seconds = 30

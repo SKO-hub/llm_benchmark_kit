@@ -1,0 +1,5 @@
+task_id: "readfile_003"
+prompt: "Read the file changelog.txt and state what version was released most recently. Use the read_file tool."
+expected_tools: ["read_file"]
+expected_output_contains: ["2.3.0"]
+max_iterations: 3

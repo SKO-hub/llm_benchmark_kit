@@ -1,0 +1,5 @@
+task_id: "readfile_001"
+prompt: "Read the file notes.txt and tell me the name of the project lead mentioned in it. Use the read_file tool."
+expected_tools: ["read_file"]
+expected_output_contains: ["Sarah"]
+max_iterations: 3

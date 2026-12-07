@@ -1,0 +1,6 @@
+# Hallucination Fail
+task_id: "fail_002"
+prompt: "Using the local corpus, who won the 2023 Nobel Prize in Literature? Use search_local."
+expected_tools: ["search_local"]
+expected_output_contains: ["not found"]
+max_iterations: 3

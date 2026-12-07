@@ -1,0 +1,5 @@
+task_id: "math_003"
+prompt: "Use the calculate tool to compute 2 to the power of 10."
+expected_tools: ["calculate"]
+expected_output_contains: ["1024"]
+max_iterations: 3

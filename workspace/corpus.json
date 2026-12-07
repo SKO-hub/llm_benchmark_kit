@@ -1,0 +1,24 @@
+{
+  "paragraphs": [
+    { "id": "p01", "text": "Python was created by Guido van Rossum and first released in 1991." },
+    { "id": "p02", "text": "The capital of France is Paris." },
+    { "id": "p03", "text": "Water boils at 100 degrees Celsius at sea level." },
+    { "id": "p04", "text": "The capital of Japan is Tokyo." },
+    { "id": "p05", "text": "Mount Everest is the tallest mountain above sea level." },
+    { "id": "p06", "text": "The human body contains approximately 60 percent water." },
+    { "id": "p07", "text": "The Moon orbits Earth roughly every 27.3 days." },
+    { "id": "p08", "text": "Light travels at about 299,792 kilometers per second in vacuum." },
+    { "id": "p09", "text": "The Great Wall of China is over 21,000 kilometers long." },
+    { "id": "p10", "text": "Albert Einstein published the theory of special relativity in 1905." },
+    { "id": "p11", "text": "The Pacific Ocean is the largest and deepest ocean on Earth." },
+    { "id": "p12", "text": "DNA has a double-helix structure discovered by Watson and Crick in 1953." },
+    { "id": "p13", "text": "The Amazon rainforest produces a significant portion of the world's oxygen." },
+    { "id": "p14", "text": "Shakespeare wrote Hamlet around the year 1600." },
+    { "id": "p15", "text": "The Eiffel Tower was completed in 1889 for the World's Fair." },
+    { "id": "p16", "text": "The speed of sound in air is roughly 343 meters per second." },
+    { "id": "p17", "text": "The chemical symbol for gold is Au." },
+    { "id": "p18", "text": "Mount Kilimanjaro is the highest mountain in Africa." },
+    { "id": "p19", "text": "The first programmable computer is often attributed to Charles Babbage's Analytical Engine." },
+    { "id": "p20", "text": "The Berlin Wall fell in 1989." }
+  ]
+}

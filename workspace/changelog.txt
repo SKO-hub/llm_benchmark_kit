@@ -1,0 +1,14 @@
+Changelog
+=========
+
+## 2.2.0 - 2025-11-02
+- Added batch export support
+- Fixed race condition in scheduler
+
+## 2.3.0 - 2026-01-18
+- Introduced plugin system
+- Migrated config loader to Pydantic v2
+- Dropped Python 3.8 support
+
+## 2.1.1 - 2025-09-12
+- Patch for crash on empty input

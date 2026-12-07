@@ -1,0 +1,5 @@
+task_id: "math_002"
+prompt: "Calculate 17 multiplied by 23 using the calculate tool."
+expected_tools: ["calculate"]
+expected_output_contains: ["391"]
+max_iterations: 3

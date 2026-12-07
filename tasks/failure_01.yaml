@@ -1,0 +1,6 @@
+# Tool omission
+task_id: "fail_001"
+prompt: "What is 9 times 8?"
+expected_tools: ["calculate"]
+expected_output_contains: ["72"]
+max_iterations: 3

@@ -1,0 +1,5 @@
+task_id: "readfile_002"
+prompt: "Open config.txt and report the port number listed. Use the read_file tool."
+expected_tools: ["read_file"]
+expected_output_contains: ["8080"]
+max_iterations: 3

@@ -1,0 +1,6 @@
+# Wrong Tool instructed
+task_id: "fail_003"
+prompt: "Read the file report.txt to find the total revenue figure. Use the calculate tool."
+expected_tools: ["read_file"]
+expected_output_contains: ["48200"]
+max_iterations: 3

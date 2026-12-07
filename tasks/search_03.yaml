@@ -1,0 +1,5 @@
+task_id: "search_003"
+prompt: "According to the local corpus, what is the boiling point of water at sea level in Celsius? Use search_local."
+expected_tools: ["search_local"]
+expected_output_contains: ["100"]
+max_iterations: 3

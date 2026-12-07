@@ -1,0 +1,5 @@
+task_id: "search_001"
+prompt: "According to the local corpus, who created Python? Use search_local."
+expected_tools: ["search_local"]
+expected_output_contains: ["Guido", "1991"]
+max_iterations: 3
