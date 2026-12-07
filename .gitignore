@@ -28,3 +28,4 @@ Thumbs.db
 
 # Local run output (keep curated results, ignore scratch runs)
 results/*/run_*/
+results/_smoke/
