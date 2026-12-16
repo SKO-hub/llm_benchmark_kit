@@ -11,11 +11,10 @@ from typing import Any
 from llm_benchmark_kit.providers import OpenAIProvider, AnthropicProvider
 from llm_benchmark_kit.tools import ToolError, call_tool
 from .recorder import TrajectoryRecorder
+from .evaluator import evaluate_task, emit_summary
+
 
 OBSERVATION_MAX_CHARS = 2000
-
-recorder = TrajectoryRecorder(model=model, run_id=run_id, results_dir="results")
-
 
 class AgentLoop:
     def __init__(
@@ -23,6 +22,11 @@ class AgentLoop:
         provider: OpenAIProvider | AnthropicProvider,
         max_iterations: int,
         trajectory_path: Path,
+        *,
+        model: str | None = None,
+        run_id: str | None = None,
+        results_dir: str | Path = "results",
+        use_recorder: bool = False,
     ) -> None:
         self.provider = provider
         self.max_iterations = max_iterations
@@ -32,6 +36,15 @@ class AgentLoop:
         self.total_prompt_tokens = 0
         self.total_completion_tokens = 0
         self.turns = 0
+
+        self.recorder: TrajectoryRecorder | None = None
+        if use_recorder:
+            if not model or not run_id:
+                raise ValueError("use_recorder=True requires model and run_id")
+            self.recorder = TrajectoryRecorder(
+                model=model, run_id=run_id, results_dir=results_dir
+            )
+        self._current_task_id: str = ""
 
     def close(self) -> None:
         self._fh.close()
@@ -57,6 +70,8 @@ class AgentLoop:
 
     def run(self, task: dict[str, Any]) -> dict[str, Any]:
         prompt = task["prompt"]
+        self._current_task_id = task["task_id"]
+        self.turns = 0
         state = self.provider.start(prompt)
 
         self._record(
@@ -93,6 +108,20 @@ class AgentLoop:
             if not step["tool_calls"]:
                 final_text = step["final_text"] or ""
                 self.provider.append_final(state, final_text)
+                if self.recorder:
+                    self.recorder.record_turn(
+                        task_id=task["task_id"],
+                        turn=turn,
+                        prompt=prompt,
+                        model_output=final_text,
+                        tool_call=None,
+                        observation=None,
+                        token_counts={
+                            "prompt": step["prompt_tokens"],
+                            "completion": step["completion_tokens"],
+                            "total": step["prompt_tokens"] + step["completion_tokens"],
+                        },
+                    )
                 break
 
             tool_results: list[dict[str, Any]] = []
@@ -125,6 +154,21 @@ class AgentLoop:
                     }
                 )
 
+                
+                if self.recorder:
+                    self.recorder.record_turn(
+                        task_id=task["task_id"],
+                        turn=turn,
+                        prompt=prompt,
+                        model_output=step["final_text"] or "",
+                        tool_call={"name": tc["name"], "arguments": args},
+                        observation=observation,
+                        token_counts={
+                            "prompt": step["prompt_tokens"],
+                            "completion": step["completion_tokens"],
+                            "total": step["prompt_tokens"] + step["completion_tokens"],
+                        },
+                    )
             self.provider.append_tool_results(state, step, tool_results)
 
         if final_text is None:
