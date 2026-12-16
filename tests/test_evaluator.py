@@ -77,6 +77,19 @@ def test_evaluate_output_none_and_empty():
     assert evaluate_output("anything", []) == (True, None)
 
 
+def test_evaluate_task_no_tool_called():
+    verdict = evaluate_task(
+        called_tools=[],
+        final_output="12",
+        expected_tools=["calculate"],
+        expected_output_contains=["12"],
+    )
+    assert verdict == {
+        "passed": False,
+        "tool_ok": False,
+        "output_ok": True,
+        "failure_label": "no_tool_call",
+    }
 
 def test_emit_summary(tmp_path):
     import json
@@ -105,3 +118,16 @@ def test_emit_summary(tmp_path):
         "total_tokens": 100,
         "avg_turns": round(7 / 3, 2),
     }
+
+def test_emit_summary_empty(tmp_path):
+    import json
+    from llm_benchmark_kit.evaluator import emit_summary
+
+    path = emit_summary(model="m", run_id="r", results_dir=tmp_path, task_results=[])
+    summary = json.loads(path.read_text(encoding="utf-8"))
+    assert summary["totals"] == 0
+    assert summary["passed"] == 0
+    assert summary["pass_rate"] == 0.0
+    assert summary["failure_breakdown"] == {}
+    assert summary["total_tokens"] == 0
+    assert summary["avg_turns"] == 0.0
