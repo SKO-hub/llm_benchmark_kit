@@ -35,18 +35,31 @@ hosted tracing.
 
 
 ## Quickstart (once complete)
+
+
+
+
+```bash
+python -m venv .venv
+source .venv/Scripts/activate      # Windows Git Bash
+pip install -e ".[dev]"
+pytest -v
+```
+
+Then run your provider specific command from the configuration details below:
+
 ### Providers
 
 The toolkit accesses models through one of two adapters: 
 1. **OpenAI-compatible path** — covers:
    - OpenAI
    - Azure
-   - Ollama
-   - Groq
    - DeepSeek
-   - Mistral
-   - xAI
    - Gemini-compat
+   - Groq
+   - Mistral
+   - Ollama
+   - GxAI
    - any other endpoint that speaks the OpenAI Chat Completions API
 
 2. **Native Anthropic path** — used for Anthropic models, since their message and tool format differs from OpenAI's.
@@ -54,34 +67,62 @@ The toolkit accesses models through one of two adapters:
 #### Configuration details
 
 **1.1. OpenAI**
-
-- `providers.py`: no change required, the default `OpenAICompatibleProvider` function already defaults to OpenAI's endpoint.
 - Command line:
   ```bash
-  python -m llm_benchmark_kit.run --provider openai --model 'YOUR_PROVDER_MODEL' --api-key 'YOUR_API_KEY'
+  python -m llm_benchmark_kit.run --provider openai --model 'YOUR_OPENAI_MODEL' --api-key 'YOUR_API_KEY'
 
 
 **1.2. Azure**
 
-- `providers.py`: no change required,  the default `OpenAICompatibleProvider` funciton already accepts `azure=True`, `azure_endpoint`, and `azure_api_version`.
-- `run.py`: add `--azure`, `--azure-endpoint`, and `--azure-api-version` flags and pass them through in `build_provider` (not yet exposed).
 - Command line:
   ```bash
-  python -m llm_benchmark_kit.run --provider openai --model 'YOUR_DEPLOYMENT_NAME' --azure --azure-endpoint 'https://YOUR_RESOURCE.openai.azure.com' --azure-api-version 'YOUR_API_VERSION' --api-key 'YOUR_API_KEY'
+  python -m llm_benchmark_kit.run --provider openai --model 'YOUR_AZURE_NAME' --azure --azure-endpoint 'https://YOUR_RESOURCE.openai.azure.com' --azure-api-version 'YOUR_API_VERSION' --api-key 'YOUR_API_KEY'
 
 
+**1.3. DeepSeek**
+
+- Command line:
+  ```bash
+  python -m llm_benchmark_kit.run --provider openai --model 'YOUR_DEEPSEEK_MODEL' --base-url 'https://api.deepseek.com/v1' --api-key 'YOUR_API_KEY'
+
+
+**1.4. Gemini-compat**
+
+- Command line:
+  ```bash
+  python -m llm_benchmark_kit.run --provider openai --model 'YOUR_GEMINI_MODEL' --base-url 'https://generativelanguage.googleapis.com/v1beta/openai/' --api-key 'YOUR_API_KEY'
+
+
+**1.5. Groq**
+- Command line:
+  ```bash
+  python -m llm_benchmark_kit.run --provider openai --model 'YOUR_GROQ_MODEL' --base-url 'https://api.groq.com/openai/v1' --api-key 'YOUR_API_KEY'
+
+
+**1.6. Mistral**
+
+- Command line:
+  ```bash
+  python -m llm_benchmark_kit.run --provider openai --model 'YOUR_MISTRAL_MODEL' --base-url 'https://api.mistral.ai/v1' --api-key 'YOUR_API_KEY'
+
+
+**1.7. Ollama**
+
+- Command line:
+  ```bash
+  python -m llm_benchmark_kit.run --provider openai --model 'YOUR_OLLAMA_MODEL' --base-url 'https://YOUR_OLLAMA_HOST/v1' --api-key 'YOUR_API_KEY'
+
+If self hosted: 
+
+- Command line:
+  ```bash
+  python -m llm_benchmark_kit.run --provider openai --model 'YOUR_OLLAMA_MODEL' --base-url 'http://localhost:11434/v1' --api-key 'ollama'
+
+**1.x. xAI**
+
+- Command line:
+  ```bash
+  python -m llm_benchmark_kit.run --provider openai --model 'YOUR_XAI_MODEL' --base-url 'https://api.x.ai/v1' --api-key 'YOUR_API_KEY'
+
+**Note:** `--api-key` may be omitted only for local endpoints that ignore auth (e.g. Ollama at `http://localhost:11434/v1`). If your llm is not self hosted you need an API key
 ---
-
-### OpenAI
-
-If you're using an OpenAI API key, set `OPENAI_API_KEY` and run:
-
-```bash
-export OPENAI_API_KEY=sk-...
-python -m llm_benchmark_kit.run --provider openai --model gpt-4o-mini
-
-```bash
-python -m venv .venv
-source .venv/Scripts/activate      # Windows Git Bash
-pip install -e ".[dev]"
-pytest -v
