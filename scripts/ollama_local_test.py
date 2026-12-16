@@ -1,8 +1,8 @@
 from pathlib import Path
-from llm_benchmark_kit.providers import OpenAIProvider
+from llm_benchmark_kit.providers import OpenAICompatibleProvider
 from llm_benchmark_kit.loop import AgentLoop
 
-p = OpenAIProvider(
+p = OpenAICompatibleProvider(
     model="qwen3:8b",
     api_key="ollama",
     base_url="http://localhost:11434/v1",

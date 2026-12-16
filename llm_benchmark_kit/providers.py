@@ -11,8 +11,8 @@ from llm_benchmark_kit.tools import json_schema_for, REGISTRY
 
 
 class ProviderError(Exception):
-    """Raised when a provider call fails in an unrecoverable way."""
-
+       pass
+ 
 
 def _openai_tools() -> list[dict[str, Any]]:
     return [
@@ -39,7 +39,7 @@ def _anthropic_tools() -> list[dict[str, Any]]:
     ]
 
 
-class OpenAIProvider:
+class OpenAICompatibleProvider:
     """Works for OpenAI, Azure, Ollama, and any OpenAI-compatible endpoint."""
 
     def __init__(

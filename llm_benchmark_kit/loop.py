@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from llm_benchmark_kit.providers import OpenAIProvider, AnthropicProvider
+from llm_benchmark_kit.providers import OpenAICompatibleProvider, AnthropicProvider
 from llm_benchmark_kit.tools import ToolError, call_tool
 from .recorder import TrajectoryRecorder
 from .evaluator import evaluate_task, emit_summary
@@ -19,7 +19,7 @@ OBSERVATION_MAX_CHARS = 2000
 class AgentLoop:
     def __init__(
         self,
-        provider: OpenAIProvider | AnthropicProvider,
+        provider: OpenAICompatibleProvider | AnthropicProvider,
         max_iterations: int,
         trajectory_path: Path,
         *,
@@ -154,7 +154,7 @@ class AgentLoop:
                     }
                 )
 
-                
+
                 if self.recorder:
                     self.recorder.record_turn(
                         task_id=task["task_id"],

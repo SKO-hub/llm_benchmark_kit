@@ -9,7 +9,7 @@ from typing import Any
 import yaml
 
 from llm_benchmark_kit.loop import AgentLoop
-from llm_benchmark_kit.providers import OpenAIProvider, AnthropicProvider
+from llm_benchmark_kit.providers import OpenAICompatibleProvider, AnthropicProvider
 from llm_benchmark_kit.evaluator import evaluate_task, emit_summary
 
 
@@ -20,6 +20,15 @@ def load_tasks(tasks_dir: str | Path) -> list[dict[str, Any]]:
         if isinstance(data, dict):
             tasks.append(data)
     return tasks
+
+
+def build_provider(provider: str, model: str, base_url: str | None):
+    if provider == "openai":
+        return OpenAICompatibleProvider(model=model, base_url=base_url)
+    if provider == "anthropic":
+        return AnthropicProvider(model=model)
+    raise ValueError(f"Unknown provider: {provider}")
+
 
 def run_cli(args: argparse.Namespace) -> int:
     tasks = load_tasks(args.tasks)
