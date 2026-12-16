@@ -3,7 +3,7 @@
 > **Work in progress — not yet complete.** This project is under active development.
 > APIs, task files, and result formats may change without notice.
 
-A minimal, provider agnostic harness for evaluating tool use LLM agents. It runs a
+A minimal, provider agnostic harness for evaluating tool use by LLM agents. It runs a
 set of YAML defined tasks against a model, gives it a small list of tools, records
 every turn of the interaction, and checks whether the model chose the right tools and
 produced the expected answer.
