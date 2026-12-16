@@ -10,8 +10,11 @@ from typing import Any
 
 from llm_benchmark_kit.providers import OpenAIProvider, AnthropicProvider
 from llm_benchmark_kit.tools import ToolError, call_tool
+from .recorder import TrajectoryRecorder
 
 OBSERVATION_MAX_CHARS = 2000
+
+recorder = TrajectoryRecorder(model=model, run_id=run_id, results_dir="results")
 
 
 class AgentLoop:
