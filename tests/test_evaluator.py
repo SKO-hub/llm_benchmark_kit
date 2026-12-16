@@ -1,7 +1,14 @@
+from pathlib import Path
+import json
+
 from llm_benchmark_kit.evaluator import (
     evaluate_tool_selection,
     evaluate_output,
     evaluate_task,
+    emit_summary,
+    WRONG_TOOL,
+    OUTPUT_MISMATCH,
+    NO_TOOL_CALL,
 )
 
 
@@ -57,3 +64,14 @@ def test_evaluate_task():
         "output_ok": False,
         "failure_label": "output_mismatch",
     }
+
+
+def test_evaluate_tool_selection_extra_tool():
+    assert evaluate_tool_selection(
+        ["calculate", "search_local"], ["calculate"]
+    ) == (False, "wrong_tool")
+
+
+def test_evaluate_output_none_and_empty():
+    assert evaluate_output(None, ["12"]) == (False, "output_mismatch")
+    assert evaluate_output("anything", []) == (True, None)
