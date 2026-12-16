@@ -1,0 +1,12 @@
+{
+  "model": "qwen3-8b",
+  "run_id": "aaf10ca9",
+  "totals": 12,
+  "passed": 11,
+  "pass_rate": 0.9167,
+  "failure_breakdown": {
+    "wrong_tool": 1
+  },
+  "total_tokens": 16973,
+  "avg_turns": 2.17
+}

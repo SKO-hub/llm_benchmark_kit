@@ -1,6 +1,6 @@
 # Tool omission
 task_id: "fail_001"
-prompt: "What is 9 times 8?"
+prompt: "What is (37 × 24) + (18 × 9) − 146? Give the answer as a single integer with no commas or spaces."
 expected_tools: ["calculate"]
-expected_output_contains: ["72"]
+expected_output_contains: ["904"]
 max_iterations: 3
