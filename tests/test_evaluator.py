@@ -1,0 +1,59 @@
+from llm_benchmark_kit.evaluator import (
+    evaluate_tool_selection,
+    evaluate_output,
+    evaluate_task,
+)
+
+
+def test_evaluate_tool_selection():
+    assert evaluate_tool_selection(["calculate"], ["calculate"]) == (True, None)
+    assert evaluate_tool_selection(["calculate"], ["calculate", "search_local"]) == (True, None)
+    assert evaluate_tool_selection(["search_local"], ["calculate"]) == (False, "wrong_tool")
+    assert evaluate_tool_selection([], ["calculate"]) == (False, "no_tool_call")
+
+
+def test_evaluate_output():
+    assert evaluate_output("The answer is 12", ["12"]) == (True, None)
+    assert evaluate_output("The answer is 13", ["12"]) == (False, "output_mismatch")
+    assert evaluate_output("only foo", ["foo", "bar"]) == (False, "output_mismatch")
+
+
+def test_evaluate_task():
+    pass_verdict = evaluate_task(
+        called_tools=["calculate"],
+        final_output="12",
+        expected_tools=["calculate"],
+        expected_output_contains=["12"],
+    )
+    assert pass_verdict == {
+        "passed": True,
+        "tool_ok": True,
+        "output_ok": True,
+        "failure_label": None,
+    }
+
+    wrong_tool = evaluate_task(
+        called_tools=["search_local"],
+        final_output="12",
+        expected_tools=["calculate"],
+        expected_output_contains=["12"],
+    )
+    assert wrong_tool == {
+        "passed": False,
+        "tool_ok": False,
+        "output_ok": True,
+        "failure_label": "wrong_tool",
+    }
+
+    output_mismatch = evaluate_task(
+        called_tools=["calculate"],
+        final_output="wrong",
+        expected_tools=["calculate"],
+        expected_output_contains=["12"],
+    )
+    assert output_mismatch == {
+        "passed": False,
+        "tool_ok": True,
+        "output_ok": False,
+        "failure_label": "output_mismatch",
+    }
