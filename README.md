@@ -13,7 +13,7 @@ produced the expected answer.
 - **Packaging and tooling.** The project installs as a Python package via `pyproject.toml`
 - **Task definitions.** Tasks live as YAML files under `tasks/`. Each one specifies a
 prompt, the tools it expects the model to use, substrings the final answer should contain, and an iteration cap for the number of loops an agent can run before it must stop. A handful of the tests are intentionally designed to trip up the model
-- **Tool registry.** Three tools are available to the model: a calculator restricted to  arithmetic, a keyword search over a local corpus, and a file reader confined to the workspace/ directory (it rejects .. and absolute paths so the model can't reach files outside the sandbox).
+- **Tool registry.** Three tools are available to the model: a calculator restricted to  arithmetic, a keyword search over a local corpus, and a file reader confined to the workspace/ directory (it rejects .. and absolute paths so the model can't reach files outside the workspace/).
 - **Agent loop.** The harness drives a model through a tool-use loop — send the prompt, parse any tool calls, execute them, feed the observations back, and repeat until the model answers or hits the iteration limit. Observations are capped at 2000 characters to keep context small.
 - **Trajectory recording.** Every turn is written as a JSONL line (prompt, model output, tool call, observation, timestamp, token counts) so runs are inspectable after the fact.
 - **Evaluation.** An evaluator checks whether the tools the model called were a subset of the expected ones and whether the final answer contains the expected substrings. Failures are labeled (`wrong_tool`, `output_mismatch`, `no_tool_call`, etc.)
