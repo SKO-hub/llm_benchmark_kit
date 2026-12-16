@@ -1,0 +1,43 @@
+# llm_benchmark_kit
+
+> **⚠️ Work in progress — not yet complete.** This project is under active development.
+> APIs, task files, and result formats may change without notice.
+
+A minimal, provider agnostic harness for evaluating tool use LLM agents. It runs a
+set of YAML defined tasks against a model, gives it a small list of tools, records
+every turn of the interaction, and checks whether the model chose the right tools and
+produced the expected answer.
+
+## What exists so far
+
+- **Packaging and tooling.** The project installs as a Python package via `pyproject.toml`
+- **Task definitions.** Tasks live as YAML files under `tasks/`. Each one specifies a
+prompt, the tools it expects the model to use, substrings the final answer should contain, and an iteration cap for the number of loops an agent can run before it must stop. A handful of the tests are intentionally designed to trip up the model
+- **Tool registry.** Three tools are available to the model: a calculator restricted to  arithmetic, a keyword search over a local corpus, and a file reader confined to the workspace/ directory (it rejects .. and absolute paths so the model can't reach files outside the sandbox).
+- **Agent loop.** The harness drives a model through a tool-use loop — send the prompt, parse any tool calls, execute them, feed the observations back, and repeat until the model answers or hits the iteration limit. Observations are capped at 2000 characters to keep context small.
+- **Trajectory recording.** Every turn is written as a JSONL line (prompt, model output, tool call, observation, timestamp, token counts) so runs are inspectable after the fact.
+- **Evaluation.** An evaluator checks whether the tools the model called were a subset of the expected ones and whether the final answer contains the expected substrings. Failures are labeled (`wrong_tool`, `output_mismatch`, `no_tool_call`, etc.)
+- **Local smoke test.** A zero-cost smoke run against a local Ollama model exercises the full loop end to end.
+
+## Still in progress
+- Generating a `summary.json` from a real run (the emitter exists and is tested, but no run has produced one yet).
+- A CLI entry point so runs can be kicked off with a single command.
+- More test coverage — evaluator behavior, path-traversal rejection, calculator input validation.
+- Runs against OpenAI and Anthropic
+- A results table and a short write-up of the failure taxonomy in the README.
+
+
+## Scope
+
+The scope is intentionally narrow: no web UI, database, Docker, retry/backoff logic, or
+hosted tracing.
+
+
+
+## Quickstart (once complete)
+
+```bash
+python -m venv .venv
+source .venv/Scripts/activate      # Windows Git Bash
+pip install -e ".[dev]"
+pytest -v
