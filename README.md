@@ -35,6 +35,42 @@ hosted tracing.
 
 
 ## Quickstart (once complete)
+### Providers
+
+The toolkit accesses models through one of two adapters: 
+1. **OpenAI-compatible path** — covers:
+   - OpenAI
+   - Azure
+   - Ollama
+   - Groq
+   - DeepSeek
+   - Mistral
+   - xAI
+   - Gemini-compat
+   - any other endpoint that speaks the OpenAI Chat Completions API
+
+2. **Native Anthropic path** — used for Anthropic models, since their message and tool format differs from OpenAI's.
+
+#### Configuration details
+
+**1.1. OpenAI**
+
+- `providers.py`: no change required, the default `OpenAICompatibleProvider` function already defaults to OpenAI's endpoint.
+- Environment variable: `OPENAI_API_KEY`
+- Command line:
+  ```bash
+  export OPENAI_API_KEY=sk-...
+  python -m llm_benchmark_kit.run --provider openai --model gpt-4o-mini
+
+---
+
+### OpenAI
+
+If you're using an OpenAI API key, set `OPENAI_API_KEY` and run:
+
+```bash
+export OPENAI_API_KEY=sk-...
+python -m llm_benchmark_kit.run --provider openai --model gpt-4o-mini
 
 ```bash
 python -m venv .venv

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 import uuid
 from pathlib import Path
@@ -22,11 +23,21 @@ def load_tasks(tasks_dir: str | Path) -> list[dict[str, Any]]:
     return tasks
 
 
-def build_provider(provider: str, model: str, base_url: str | None):
+def build_provider(
+    provider: str,
+    model: str,
+    base_url: str | None,
+    api_key: str | None,
+):
+    key = api_key or os.environ.get(
+        "OPENAI_API_KEY" if provider == "openai" else "ANTHROPIC_API_KEY"
+    )
     if provider == "openai":
-        return OpenAICompatibleProvider(model=model, base_url=base_url)
+        if not key and base_url:
+            key = "ollama"  # local endpoints ignore it; SDK requires non-empty
+        return OpenAICompatibleProvider(model=model, api_key=key, base_url=base_url)
     if provider == "anthropic":
-        return AnthropicProvider(model=model)
+        return AnthropicProvider(model=model, api_key=key)
     raise ValueError(f"Unknown provider: {provider}")
 
 
@@ -41,7 +52,9 @@ def run_cli(args: argparse.Namespace) -> int:
 
     task_results: list[dict[str, Any]] = []
     for task in tasks:
-        provider = build_provider(args.provider, args.model, args.base_url)
+        provider = build_provider(
+            args.provider, args.model, args.base_url, args.api_key
+        )
         max_iters = int(task.get("max_iterations") or args.max_iterations)
         loop = AgentLoop(
             provider,
@@ -86,6 +99,25 @@ def run_cli(args: argparse.Namespace) -> int:
     return 0
 
 
+def _print_summary_table(
+    model: str, run_id: str, task_results: list[dict[str, Any]]
+) -> None:
+    total = len(task_results)
+    passed = sum(1 for r in task_results if r["passed"])
+    print(f"\nModel: {model}  Run: {run_id}")
+    print(f"{'task_id':<20} {'result':<8} {'failure':<20} {'turns':<6}")
+    print("-" * 56)
+    for r in task_results:
+        status = "PASS" if r["passed"] else "FAIL"
+        failure = r["failure_label"] or "-"
+        print(f"{r['task_id']:<20} {status:<8} {failure:<20} {r.get('turns', 0):<6}")
+    print("-" * 56)
+    if total:
+        print(f"Passed {passed}/{total}  ({passed / total:.1%})")
+    else:
+        print("No results")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="llm_benchmark_kit",
@@ -94,6 +126,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--model", required=True)
     parser.add_argument("--provider", choices=["openai", "anthropic"], required=True)
     parser.add_argument("--base-url", default=None)
+    parser.add_argument("--api-key", default=None)
     parser.add_argument("--tasks", default="tasks/")
     parser.add_argument("--output", default="results/")
     parser.add_argument("--max-iterations", type=int, default=5)
