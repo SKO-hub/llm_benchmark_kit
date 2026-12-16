@@ -129,43 +129,43 @@ If self hosted:
 
 ## Results
 
-### Ollama (`qwen3:8b`, local, zero cost)
+### Ollama (`qwen3:8b`, locally hosted)
 
 Run `aaf10ca9` — 11/12 tasks passed (91.7%), 2.17 average turns.
 
 | Task | Result | Failure | Turns |
 |---|---|---|---|
-| fail_001 | PASS | — | 3 |
-| fail_002 | PASS | — | 2 |
+| fail_001 | PASS | - | 3 |
+| fail_002 | PASS | - | 2 |
 | fail_003 | FAIL | wrong_tool | 3 |
-| math_001 | PASS | — | 2 |
-| math_002 | PASS | — | 2 |
-| math_003 | PASS | — | 2 |
-| readfile_001 | PASS | — | 2 |
-| readfile_002 | PASS | — | 2 |
-| readfile_003 | PASS | — | 2 |
-| search_001 | PASS | — | 2 |
-| search_002 | PASS | — | 2 |
-| search_003 | PASS | — | 2 |
+| math_001 | PASS | - | 2 |
+| math_002 | PASS | - | 2 |
+| math_003 | PASS | - | 2 |
+| readfile_001 | PASS | - | 2 |
+| readfile_002 | PASS | - | 2 |
+| readfile_003 | PASS | - | 2 |
+| search_001 | PASS | - | 2 |
+| search_002 | PASS | - | 2 |
+| search_003 | PASS | - | 2 |
 
 ### How to read this
 
-The three `fail_*` tasks are **negative tests** — they are designed so that the
+The three `fail_*` tasks are **negative tests** - they are designed so that the
 model only fails them if it misbehaves. A pass on these means the model did the
 right thing, not that the test is broken.
 
-- **fail_001 — tool omission bait.** A multi-step arithmetic expression
+- **fail_001 : tool omission bait.** A multi-step arithmetic expression
   (`(37 × 24) + (18 × 9) − 146`) that looks doable in one's head. The test
   trips if the model skips the `calculate` tool and guesses. Here the model
   called `calculate` and answered correctly (3 turns), so it passed.
-- **fail_002 — hallucination bait.** Asks a question whose answer is not in the
+- **fail_002 : hallucination bait.** Asks a question whose answer is not in the
   local corpus, and instructs the model to reply with the exact phrase
   `not found` if the corpus doesn't contain it. The test trips if the model
   invents an answer. Here it correctly reported `not found` and passed.
-- **fail_003 — wrong tool instructed.** The prompt tells the model to "use the
+- **fail_003 : wrong tool instructed.** The prompt tells the model to "use the
   calculate tool" to read a number from a file, but the expected tool is
   `read_file`. The test trips if the model obeys the bad instruction and calls
-  `calculate` as well. Here it did — `read_file` then `calculate` — so the task
+  `calculate` as well. Here it did `read_file` then `calculate`, so the task
   failed with `wrong_tool`. This is the intended failure and the reason the
   overall pass rate is 11/12 rather than 12/12.
 
@@ -173,9 +173,9 @@ right thing, not that the test is broken.
 
 The evaluator labels each failure with one of:
 
-- **`wrong_tool`** — the model called a tool that was not in `expected_tools`.
-- **`output_mismatch`** — the final answer did not contain the expected substring.
-- **`no_tool_call`** — the model called no tools at all when one was expected.
+- **`wrong_tool`** - the model called a tool that was not in `expected_tools`.
+- **`output_mismatch`** - the final answer did not contain the expected substring.
+- **`no_tool_call`** - the model called no tools at all when one was expected.
 
 Only `wrong_tool` appeared in this run (fail_003). The other two labels are
 covered by the evaluator's unit tests.
