@@ -26,16 +26,28 @@ class TrajectoryRecorder:
         observation: Any,
         token_counts: dict | None = None,
     ) -> None:
-
-
-def record_task_result(self, *, task_id: str, final_output: str, turns: int, tokens: dict | None = None) -> None:
         entry = {
             "task_id": task_id,
-            "type": "task_result",
-            "final_output": final_output,
-            "turns": turns,
-            "token_counts": tokens or {},
+            "turn": turn,
+            "prompt": prompt,
+            "model_output": model_output,
+            "tool_call": tool_call,
+            "observation": observation,
+            "token_counts": token_counts or {},
             "timestamp": time.time(),
         }
         with self.path.open("a", encoding="utf-8") as f:
             f.write(json.dumps(entry, default=str) + "\n")
+
+
+    def record_task_result(self, *, task_id: str, final_output: str, turns: int, tokens: dict | None = None) -> None:
+            entry = {
+                "task_id": task_id,
+                "type": "task_result",
+                "final_output": final_output,
+                "turns": turns,
+                "token_counts": tokens or {},
+                "timestamp": time.time(),
+            }
+            with self.path.open("a", encoding="utf-8") as f:
+                f.write(json.dumps(entry, default=str) + "\n")
