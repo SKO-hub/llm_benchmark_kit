@@ -21,6 +21,60 @@ def load_tasks(tasks_dir: str | Path) -> list[dict[str, Any]]:
             tasks.append(data)
     return tasks
 
+def run_cli(args: argparse.Namespace) -> int:
+    tasks = load_tasks(args.tasks)
+    if not tasks:
+        print(f"No tasks found in {args.tasks}", file=sys.stderr)
+        return 1
+
+    run_id = args.run_id or uuid.uuid4().hex[:8]
+    results_dir = args.output
+
+    task_results: list[dict[str, Any]] = []
+    for task in tasks:
+        provider = build_provider(args.provider, args.model, args.base_url)
+        max_iters = int(task.get("max_iterations") or args.max_iterations)
+        loop = AgentLoop(
+            provider,
+            max_iterations=max_iters,
+            trajectory_path=Path(results_dir) / args.model / run_id / "loop.jsonl",
+            model=args.model,
+            run_id=run_id,
+            results_dir=results_dir,
+            use_recorder=True,
+        )
+        try:
+            result = loop.run(task)
+        finally:
+            loop.close()
+
+        verdict = evaluate_task(
+            called_tools=[c["name"] for c in result["tool_calls"]],
+            final_output=result["final_text"],
+            expected_tools=task.get("expected_tools", []),
+            expected_output_contains=task.get("expected_output_contains", []),
+        )
+        task_results.append(
+            {
+                **verdict,
+                "task_id": task["task_id"],
+                "turns": result["turns"],
+                "tokens": {
+                    "total": result["prompt_tokens"] + result["completion_tokens"]
+                },
+            }
+        )
+
+    summary_path = emit_summary(
+        model=args.model,
+        run_id=run_id,
+        results_dir=results_dir,
+        task_results=task_results,
+    )
+
+    _print_summary_table(args.model, run_id, task_results)
+    print(f"\nSummary written to {summary_path}")
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
