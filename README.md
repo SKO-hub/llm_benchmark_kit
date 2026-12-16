@@ -56,11 +56,19 @@ The toolkit accesses models through one of two adapters:
 **1.1. OpenAI**
 
 - `providers.py`: no change required, the default `OpenAICompatibleProvider` function already defaults to OpenAI's endpoint.
-- Environment variable: `OPENAI_API_KEY`
 - Command line:
   ```bash
-  export OPENAI_API_KEY=sk-...
-  python -m llm_benchmark_kit.run --provider openai --model gpt-4o-mini
+  python -m llm_benchmark_kit.run --provider openai --model 'YOUR_PROVDER_MODEL' --api-key 'YOUR_API_KEY'
+
+
+**1.2. Azure**
+
+- `providers.py`: no change required,  the default `OpenAICompatibleProvider` funciton already accepts `azure=True`, `azure_endpoint`, and `azure_api_version`.
+- `run.py`: add `--azure`, `--azure-endpoint`, and `--azure-api-version` flags and pass them through in `build_provider` (not yet exposed).
+- Command line:
+  ```bash
+  python -m llm_benchmark_kit.run --provider openai --model 'YOUR_DEPLOYMENT_NAME' --azure --azure-endpoint 'https://YOUR_RESOURCE.openai.azure.com' --azure-api-version 'YOUR_API_VERSION' --api-key 'YOUR_API_KEY'
+
 
 ---
 

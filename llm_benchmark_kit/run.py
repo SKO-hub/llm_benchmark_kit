@@ -28,11 +28,22 @@ def build_provider(
     model: str,
     base_url: str | None,
     api_key: str | None,
+    azure: bool = False,
+    azure_endpoint: str | None = None,
+    azure_api_version: str | None = None,
 ):
     key = api_key or os.environ.get(
         "OPENAI_API_KEY" if provider == "openai" else "ANTHROPIC_API_KEY"
     )
     if provider == "openai":
+        if azure:
+            return OpenAICompatibleProvider(
+                model=model,
+                api_key=key,
+                azure=True,
+                azure_endpoint=azure_endpoint,
+                azure_api_version=azure_api_version,
+            )
         if not key and base_url:
             key = "ollama"  # local endpoints ignore it; SDK requires non-empty
         return OpenAICompatibleProvider(model=model, api_key=key, base_url=base_url)
@@ -53,7 +64,13 @@ def run_cli(args: argparse.Namespace) -> int:
     task_results: list[dict[str, Any]] = []
     for task in tasks:
         provider = build_provider(
-            args.provider, args.model, args.base_url, args.api_key
+            args.provider, 
+            args.model, 
+            args.base_url, 
+            args.api_key,
+            azure=getattr(args, "azure", False),
+            azure_endpoint=getattr(args, "azure_endpoint", None),
+            azure_api_version=getattr(args, "azure_api_version", None),
         )
         max_iters = int(task.get("max_iterations") or args.max_iterations)
         loop = AgentLoop(
