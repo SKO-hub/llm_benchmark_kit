@@ -1,5 +1,6 @@
 import pytest
-from llm_benchmark_kit.tools import call_tool, calculate, read_file, search_local, ToolError
+
+from llm_benchmark_kit.tools import ToolError, calculate, call_tool, read_file, search_local
 
 
 def test_calculate_simple():

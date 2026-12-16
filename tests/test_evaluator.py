@@ -1,14 +1,10 @@
-from pathlib import Path
 import json
 
 from llm_benchmark_kit.evaluator import (
-    evaluate_tool_selection,
+    emit_summary,
     evaluate_output,
     evaluate_task,
-    emit_summary,
-    WRONG_TOOL,
-    OUTPUT_MISMATCH,
-    NO_TOOL_CALL,
+    evaluate_tool_selection,
 )
 
 
@@ -92,8 +88,6 @@ def test_evaluate_task_no_tool_called():
     }
 
 def test_emit_summary(tmp_path):
-    import json
-    from llm_benchmark_kit.evaluator import emit_summary
 
     task_results = [
         {"passed": True, "failure_label": None, "turns": 2, "tokens": {"total": 30}},
@@ -120,8 +114,6 @@ def test_emit_summary(tmp_path):
     }
 
 def test_emit_summary_empty(tmp_path):
-    import json
-    from llm_benchmark_kit.evaluator import emit_summary
 
     path = emit_summary(model="m", run_id="r", results_dir=tmp_path, task_results=[])
     summary = json.loads(path.read_text(encoding="utf-8"))

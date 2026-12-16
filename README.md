@@ -18,14 +18,7 @@ prompt, the tools it expects the model to use, substrings the final answer shoul
 - **Trajectory recording.** Every turn is written as a JSONL line (prompt, model output, tool call, observation, timestamp, token counts) so runs are inspectable after the fact.
 - **Evaluation.** An evaluator checks whether the tools the model called were a subset of the expected ones and whether the final answer contains the expected substrings. Failures are labeled (`wrong_tool`, `output_mismatch`, `no_tool_call`, etc.)
 - **Local smoke test.** A smoke run against a local Ollama model runs the full loop end to end.
-
-## Still in progress
-- Generating a `summary.json` from a real run 
-- A CLI entry point so runs can be kicked off with a single command.
-- More test coverage for evaluator behavior, path-traversal rejection, calculator input validation.
-- Runs against OpenAI and Anthropic
-- A results table and a short write-up of the failure taxonomy in the README.
-
+- **Test suite.** Pytest covers the tools, evaluator, agent loop, recorder, and JSON tool schemas (24 tests).
 
 ## Scope
 

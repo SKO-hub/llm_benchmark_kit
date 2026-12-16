@@ -4,15 +4,14 @@ from __future__ import annotations
 
 import json
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from llm_benchmark_kit.providers import OpenAICompatibleProvider, AnthropicProvider
+from llm_benchmark_kit.providers import AnthropicProvider, OpenAICompatibleProvider
 from llm_benchmark_kit.tools import ToolError, call_tool
-from .recorder import TrajectoryRecorder
-from .evaluator import evaluate_task, emit_summary
 
+from .recorder import TrajectoryRecorder
 
 OBSERVATION_MAX_CHARS = 2000
 
@@ -76,7 +75,7 @@ class AgentLoop:
 
         self._record(
             {
-                "timestamp": datetime.now(timezone.utc).isoformat(),
+                "timestamp": datetime.now(UTC).isoformat(),
                 "turn": 0,
                 "event": "task_start",
                 "task_id": task["task_id"],
@@ -95,7 +94,7 @@ class AgentLoop:
 
             self._record(
                 {
-                    "timestamp": datetime.now(timezone.utc).isoformat(),
+                    "timestamp": datetime.now(UTC).isoformat(),
                     "turn": turn,
                     "event": "model_response",
                     "tool_calls": step["tool_calls"],
@@ -143,7 +142,7 @@ class AgentLoop:
 
                 self._record(
                     {
-                        "timestamp": datetime.now(timezone.utc).isoformat(),
+                        "timestamp": datetime.now(UTC).isoformat(),
                         "turn": turn,
                         "event": "tool_result",
                         "tool_name": tc["name"],
@@ -175,7 +174,7 @@ class AgentLoop:
             final_text = ""
             self._record(
                 {
-                    "timestamp": datetime.now(timezone.utc).isoformat(),
+                    "timestamp": datetime.now(UTC).isoformat(),
                     "turn": self.max_iterations,
                     "event": "max_iterations_reached",
                 }
@@ -183,7 +182,7 @@ class AgentLoop:
 
         self._record(
             {
-                "timestamp": datetime.now(timezone.utc).isoformat(),
+                "timestamp": datetime.now(UTC).isoformat(),
                 "event": "task_end",
                 "task_id": task["task_id"],
                 "final_text": final_text,

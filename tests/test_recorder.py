@@ -1,5 +1,5 @@
-from pathlib import Path
 import json
+from pathlib import Path
 
 from llm_benchmark_kit.recorder import TrajectoryRecorder
 

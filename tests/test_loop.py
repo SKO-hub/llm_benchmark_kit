@@ -1,9 +1,9 @@
 import json
 from pathlib import Path
 
-from llm_benchmark_kit.loop import AgentLoop
-from llm_benchmark_kit.loop import AgentLoop
 from llm_benchmark_kit.evaluator import evaluate_task
+from llm_benchmark_kit.loop import AgentLoop
+
 
 class FakeProvider:
     def __init__(self) -> None:

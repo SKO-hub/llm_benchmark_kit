@@ -5,8 +5,9 @@ from __future__ import annotations
 import ast
 import json
 import re
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -143,7 +144,7 @@ def read_file(path: str) -> str:
     """Read a file under workspace/, truncated to 2000 chars."""
     ReadFileArgs(path=path)
 
-    if ".." in Path(path).parts or path.startswith("/") or path.startswith("\\"):
+    if ".." in Path(path).parts or path.startswith(("/", "\\")):
         raise ToolError("path traversal rejected")
 
     target = (WORKSPACE_DIR / path).resolve()

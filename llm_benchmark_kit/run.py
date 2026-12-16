@@ -9,9 +9,9 @@ from typing import Any
 
 import yaml
 
+from llm_benchmark_kit.evaluator import emit_summary, evaluate_task
 from llm_benchmark_kit.loop import AgentLoop
-from llm_benchmark_kit.providers import OpenAICompatibleProvider, AnthropicProvider
-from llm_benchmark_kit.evaluator import evaluate_task, emit_summary
+from llm_benchmark_kit.providers import AnthropicProvider, OpenAICompatibleProvider
 
 
 def load_tasks(tasks_dir: str | Path) -> list[dict[str, Any]]:

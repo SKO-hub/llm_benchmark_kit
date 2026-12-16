@@ -1,6 +1,7 @@
 from pathlib import Path
-from llm_benchmark_kit.providers import OpenAICompatibleProvider
+
 from llm_benchmark_kit.loop import AgentLoop
+from llm_benchmark_kit.providers import OpenAICompatibleProvider
 
 p = OpenAICompatibleProvider(
     model="qwen3:8b",

@@ -7,7 +7,7 @@ from typing import Any
 from anthropic import Anthropic
 from openai import OpenAI
 
-from llm_benchmark_kit.tools import json_schema_for, REGISTRY
+from llm_benchmark_kit.tools import REGISTRY, json_schema_for
 
 
 class ProviderError(Exception):
