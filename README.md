@@ -1,6 +1,6 @@
 # llm_benchmark_kit
 
-> **⚠️ Work in progress — not yet complete.** This project is under active development.
+> **Work in progress — not yet complete.** This project is under active development.
 > APIs, task files, and result formats may change without notice.
 
 A minimal, provider agnostic harness for evaluating tool use LLM agents. It runs a
