@@ -51,7 +51,7 @@ Then run your provider specific command from the configuration details below:
 ### Providers
 
 The toolkit accesses models through one of two adapters: 
-1. **OpenAI-compatible path** — covers:
+1. **OpenAI-compatible path** covers:
    - OpenAI
    - Azure
    - DeepSeek
@@ -124,5 +124,4 @@ If self hosted:
   ```bash
   python -m llm_benchmark_kit.run --provider openai --model 'YOUR_XAI_MODEL' --base-url 'https://api.x.ai/v1' --api-key 'YOUR_API_KEY'
 
-**Note:** `--api-key` may be omitted only for local endpoints that ignore auth (e.g. Ollama at `http://localhost:11434/v1`). If your llm is not self hosted you need an API key
----
+> **Note:** `--api-key` may be omitted only for local endpoints that ignore auth (e.g. Ollama at `http://localhost:11434/v1`). If your LLM is not self-hosted, an API key is required.
