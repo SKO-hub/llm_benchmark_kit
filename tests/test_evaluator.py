@@ -75,3 +75,33 @@ def test_evaluate_tool_selection_extra_tool():
 def test_evaluate_output_none_and_empty():
     assert evaluate_output(None, ["12"]) == (False, "output_mismatch")
     assert evaluate_output("anything", []) == (True, None)
+
+
+
+def test_emit_summary(tmp_path):
+    import json
+    from llm_benchmark_kit.evaluator import emit_summary
+
+    task_results = [
+        {"passed": True, "failure_label": None, "turns": 2, "tokens": {"total": 30}},
+        {"passed": False, "failure_label": "wrong_tool", "turns": 3, "tokens": {"total": 45}},
+        {"passed": False, "failure_label": "output_mismatch", "turns": 2, "tokens": {"total": 25}},
+    ]
+    path = emit_summary(
+        model="fake-model",
+        run_id="run1",
+        results_dir=tmp_path,
+        task_results=task_results,
+    )
+    assert path == tmp_path / "fake-model" / "run1" / "summary.json"
+    summary = json.loads(path.read_text(encoding="utf-8"))
+    assert summary == {
+        "model": "fake-model",
+        "run_id": "run1",
+        "totals": 3,
+        "passed": 1,
+        "pass_rate": round(1 / 3, 4),
+        "failure_breakdown": {"wrong_tool": 1, "output_mismatch": 1},
+        "total_tokens": 100,
+        "avg_turns": round(7 / 3, 2),
+    }
