@@ -62,11 +62,12 @@ def run_cli(args: argparse.Namespace) -> int:
     results_dir = args.output
 
     task_results: list[dict[str, Any]] = []
+    model_dir = args.model.replace(":", "-").replace("/", "-")
     for task in tasks:
         provider = build_provider(
-            args.provider, 
+            args.provider,
             args.model, 
-            args.base_url, 
+            args.base_url,
             args.api_key,
             azure=getattr(args, "azure", False),
             azure_endpoint=getattr(args, "azure_endpoint", None),
@@ -76,8 +77,8 @@ def run_cli(args: argparse.Namespace) -> int:
         loop = AgentLoop(
             provider,
             max_iterations=max_iters,
-            trajectory_path=Path(results_dir) / args.model / run_id / "loop.jsonl",
-            model=args.model,
+            trajectory_path=Path(results_dir) / model_dir / run_id / "loop.jsonl",
+            model=model_dir,
             run_id=run_id,
             results_dir=results_dir,
             use_recorder=True,
@@ -105,7 +106,7 @@ def run_cli(args: argparse.Namespace) -> int:
         )
 
     summary_path = emit_summary(
-        model=args.model,
+        model=model_dir,
         run_id=run_id,
         results_dir=results_dir,
         task_results=task_results,
@@ -148,6 +149,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", default="results/")
     parser.add_argument("--max-iterations", type=int, default=5)
     parser.add_argument("--run-id", default=None)
+    parser.add_argument("--azure", action="store_true")
+    parser.add_argument("--azure-endpoint", default=None)
+    parser.add_argument("--azure-api-version", default=None)
     args = parser.parse_args(argv)
     return run_cli(args)
 
